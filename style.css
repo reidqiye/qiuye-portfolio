@@ -259,7 +259,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 
 /* Works items: a low-poly scene standing in the spotlight (no card frame) */
 .w-track { --sh: min(72vh, 690px); --sw: calc(var(--sh) * .88); top: 50%; }
-.wc.ws { width: var(--sw); height: var(--sh); left: calc(var(--sw) * var(--ax, .5) * -1); top: calc(var(--sh) * -.52); cursor: pointer; transition: opacity .3s; }
+.wc.ws { --cw: calc(var(--sw) * var(--k, 1)); --ch: calc(var(--sh) * var(--k, 1)); width: var(--cw); height: var(--ch); left: calc(var(--cw) * var(--ax, .5) * -1); top: calc(var(--ch) * -.52); cursor: pointer; transition: opacity .3s; }
 .ws-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 28px 36px rgba(0, 0, 0, .35)); user-select: none; }
 .ws-meta { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: 'JiuHei', 'Noto Sans SC', sans-serif; font-size: 13px; letter-spacing: .16em; color: rgba(30, 12, 14, .82); opacity: 0; transition: opacity .35s; }
 .wc.ws.on .ws-meta { opacity: 1; }
