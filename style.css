@@ -220,7 +220,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 .pool.is-works footer { padding: 28px 64px 32px; border: 0; background: #131313; color: #E9E7DB; }
 .pool.is-works .pill { color: #E9E7DB; border-color: #E9E7DB; }
 .pool.is-works .pill:hover { background: #E9E7DB; color: #131313; }
-.works { position: relative; height: 500vh; }
+.works { position: relative; height: 400vh; }
 .w-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; color: #E9E7DB; }
 .w-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .w-top, .w-foot { position: absolute; left: 32px; right: 32px; display: flex; justify-content: space-between; align-items: center; z-index: 5; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .22em; pointer-events: none; }
