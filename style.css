@@ -325,6 +325,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 .tk-cols li { display: flex; align-items: baseline; gap: 5px; }
 .tk-cols li i { flex: 1; border-bottom: 1px dotted rgba(34,29,27,.5); transform: translateY(-.25em); }
 .tk-cols p { margin: 0; }
+.tk-cols .nw { white-space: nowrap; }
 .tk-note { margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(34,29,27,.45); font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 500; font-size: 13px; line-height: 1.3; }
 @media (prefers-reduced-motion: reduce) { .tk-paper, .tk.show .tk-paper { transition: none; animation: none; } }
 
