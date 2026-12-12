@@ -4,10 +4,10 @@
 
   // ---------- Content ----------
   var PROJECTS = [
-    { name: 'The Path of Rose', cn: '寻玫瑰', scene: 'assets/scene_rose.webp', ax: 0.448, kindCn: '四人团队 · 3D 解谜', kind: 'TEAM OF 4 · 3D PUZZLE', note: 'Sweet with thorns — a journey through The Little Prince.', tools: 'Blender · 3D 游戏引擎 · 关卡设计', img: 'assets/cover-path-of-rose.webp', desc: '以《小王子》为蓝本、以“爱的诠释”为主题的 3D 解谜冒险：在房子与花园间寻找玫瑰，穿过魔法传送门解开谜题。', role: '组长 · 第二关关卡设计 · 动画' },
-    { name: 'The Second Chance', cn: '没有下次', scene: 'assets/scene_second.webp', ax: 0.52, k: 1.25, kindCn: '个人作品 · 叙事解谜', kind: 'SOLO · NARRATIVE GAME', note: 'Bitter, served neat — who gets to grant a second chance?', tools: 'RPG Maker · Blender · Unreal · Ai · Ps', img: 'assets/cover-second-chance.webp', desc: '一款关于宽恕的解谜叙事游戏：罪人可以重新开始，可受害者呢？核心理念是，第二次机会应该由受害者决定。', role: '独立完成：策划、关卡、美术、开发' },
-    { name: 'Oops! Wrong Choice', cn: '哎呀，选错了？', scene: 'assets/scene_oops.webp', ax: 0.495, k: 1.22, kindCn: '双人合作 · 互动装置', kind: 'DUO · INSTALLATION', note: 'Fizzy and unpredictable — every jump leaves a mark.', tools: 'Blender · Python · Arduino · Unreal', img: 'assets/cover-oops.webp', desc: '一件用身体操控的互动游戏装置：你做的每个选择都会在人生上留下印记，映照出你的价值观与身份。', role: '游戏设计 · 场景搭建 · 玩法蓝图 · Arduino 跳跃代码' },
-    { name: 'On The Way to Work', cn: '上班路上', scene: 'assets/scene_work.webp', ax: 0.486, k: 1.53, kindCn: '桌游 · UNESCO 项目', kind: 'BOARD GAME · UNESCO', note: 'A strong pick-me-up — a board game about entering the job market.', tools: '卡牌设计 · 规则设计 · 用户研究', img: 'assets/cover-on-the-way.webp', desc: '联合国教科文组织青年教育研究（Centre ART FOR 2023）项目中的桌游，探讨年轻人走向职场的路，获 UNESCO 认证。', role: '游戏设计 · 桌游美术 · 2024 年 5–6 月' }
+    { name: 'The Path of Rose', cn: '寻玫瑰', drink: ['玫瑰香槟', 'Rosé Champagne'], flavor: 'SWEET · THORNY · FAIRYTALE', ac: '#C2455E', lift: 0.09, scene: 'assets/scene_rose.webp', ax: 0.448, kindCn: '四人团队 · 3D 解谜', kind: 'TEAM OF 4 · 3D PUZZLE', note: 'Sweet with thorns — a journey through The Little Prince.', tools: 'Blender · 3D 游戏引擎 · 关卡设计', img: 'assets/cover-path-of-rose.webp', desc: '以《小王子》为蓝本、以“爱的诠释”为主题的 3D 解谜冒险：在房子与花园间寻找玫瑰，穿过魔法传送门解开谜题。', role: '组长 · 第二关关卡设计 · 动画' },
+    { name: 'The Second Chance', cn: '没有下次', drink: ['纯饮威士忌', 'Whisky, Neat'], flavor: 'BITTER · STRONG · LINGERING', ac: '#B5762A', lift: 0.12, scene: 'assets/scene_second.webp', ax: 0.52, k: 1.25, kindCn: '个人作品 · 叙事解谜', kind: 'SOLO · NARRATIVE GAME', note: 'Bitter, served neat — who gets to grant a second chance?', tools: 'RPG Maker · Blender · Unreal · Ai · Ps', img: 'assets/cover-second-chance.webp', desc: '一款关于宽恕的解谜叙事游戏：罪人可以重新开始，可受害者呢？核心理念是，第二次机会应该由受害者决定。', role: '独立完成：策划、关卡、美术、开发' },
+    { name: 'Oops! Wrong Choice', cn: '哎呀，选错了？', drink: ['粉红金汤力', 'Pink Gin & Tonic'], flavor: 'FIZZY · SWEET & SOUR · SURPRISE', ac: '#2C8BA6', lift: 0.09, scene: 'assets/scene_oops.webp', ax: 0.495, k: 1.22, kindCn: '双人合作 · 互动装置', kind: 'DUO · INSTALLATION', note: 'Fizzy and unpredictable — every jump leaves a mark.', tools: 'Blender · Python · Arduino · Unreal', img: 'assets/cover-oops.webp', desc: '一件用身体操控的互动游戏装置：你做的每个选择都会在人生上留下印记，映照出你的价值观与身份。', role: '游戏设计 · 场景搭建 · 玩法蓝图 · Arduino 跳跃代码' },
+    { name: 'On The Way to Work', cn: '上班路上', drink: ['浓缩马天尼', 'Espresso Martini'], flavor: 'AWAKE · BITTERSWEET · LONG FINISH', ac: '#D9285C', lift: 0.05, scene: 'assets/scene_work.webp', ax: 0.486, k: 1.53, kindCn: '桌游 · UNESCO 项目', kind: 'BOARD GAME · UNESCO', note: 'A strong pick-me-up — a board game about entering the job market.', tools: '卡牌设计 · 规则设计 · 用户研究', img: 'assets/cover-on-the-way.webp', desc: '联合国教科文组织青年教育研究（Centre ART FOR 2023）项目中的桌游，探讨年轻人走向职场的路，获 UNESCO 认证。', role: '游戏设计 · 桌游美术 · 2024 年 5–6 月' }
   ];
 
   // ---------- Settings (tweak here) ----------
@@ -380,7 +380,7 @@
         ctx.fillText("TONIGHT'S", W * 1.025 + sl, Hh / 2 - lh / 2);
         ctx.fillText('MENU', W * 1.025 + sl, Hh / 2 + lh / 2);
       }
-      label(ctx, "TONIGHT'S POUR", 32, 34, 'left', '#E9E7DB'); label(ctx, 'SERVED COLD · 5 SIGNATURES', W - 32, Hh - 34, 'right', '#E9E7DB');
+      label(ctx, "TONIGHT'S POUR", 32, 34, 'left', '#E9E7DB'); label(ctx, 'SERVED COLD · 4 SIGNATURES', W - 32, Hh - 34, 'right', '#E9E7DB');
     }
   }
   function runArcs(P, t, now) {
@@ -609,7 +609,6 @@
     var CARD = [
       { short: 'ROSE', ic: 'game', tag: 'GAME', yr: '2024', glass: 'coupe', c: '#D9667A', tiny: 'SWEET<br>WITH THORNS' },
       { short: 'SECOND', ic: 'game', tag: 'GAME', yr: '2024', glass: 'rocks', c: '#C98A3A', tiny: 'SERVED NEAT<br>BITTER · 40%' },
-      { short: 'DUSK', ic: 'game', tag: 'GAME', yr: '2023', glass: 'martini', c: '#8C78B0', tiny: 'SMOKY<br>BEST AT DUSK' },
       { short: 'OOPS!', ic: 'inst', tag: 'INST', yr: '2024', glass: 'highball', c: '#9DB84A', tiny: 'FIZZY<br>UNPREDICTABLE' },
       { short: 'WORK', ic: 'board', tag: 'BOARD', yr: '2024', glass: 'coffee', c: '#A8774F', tiny: 'A STRONG<br>PICK-ME-UP' }
     ];
@@ -631,16 +630,46 @@
     }
     var sec = $('works'), pin = $('wPin'), track = $('wTrack'), pips = $('wPips'), cv = $('wBg'), ctx = cv.getContext('2d');
     var N = PROJECTS.length;
+    // the order rail: a thin steel bar at the top; each work's order ticket is clipped onto it.
+    // only the ticket's head shows; hovering the scene (or the ticket) unrolls the rest downwards,
+    // as if the bartender above were handing it down to you.
+    function ticket(p, i, d) {
+      var tools = p.tools.split('·').map(function (t) { return '<li><span>' + t.trim() + '</span><i></i><b>✓</b></li>'; }).join('');
+      return '<div class="tk" style="--ac:' + p.ac + '"><span class="tk-clip"></span><div class="tk-paper">' +
+        '<div class="tk-head"><div class="tk-top"><span>No.0' + (i + 1) + '</span><span>' + p.flavor + '</span></div>' +
+        '<div class="tk-main"><div class="tk-ttl"><b>' + p.cn + '</b><i>' + p.name + '</i></div>' +
+        '<div class="tk-drink"><b>' + p.drink[0] + '</b><i>' + p.drink[1] + '</i></div><span class="tk-x">× 1</span></div></div>' +
+        '<div class="tk-more"><div class="tk-body">' +
+          '<div class="tk-cols"><div class="tk-sec"><em>原料 INGREDIENTS</em><ul>' + tools + '</ul></div>' +
+          '<div class="tk-sec"><em>调酒师 BARTENDER</em><p>' + p.role + '</p></div>' +
+          '<div class="tk-sec"><em class="tk-k">类型 TYPE</em><p>' + p.kindCn + '</p><p>' + d.yr + '</p></div></div>' +
+          '<div class="tk-note">&#8220;' + p.note + '&#8221;</div>' +
+          '<div class="tk-ft"><span class="tk-bar"></span><span>HEY, LET&#8217;S SIP</span></div>' +
+        '</div></div></div></div>';
+    }
     // each work = its low-poly scene (with Qiuye's own lettering baked in); placeholder until the scene exists
     track.innerHTML = PROJECTS.map(function (p, i) {
       var d = CARD[i];
       var body = p.scene
         ? '<img class="ws-img" src="' + p.scene + '" alt="' + p.cn + '" draggable="false">'
         : '<div class="ws-ph"><div class="ws-disc"></div><b>' + p.cn + '</b><span>场景制作中</span></div>';
-      return '<div class="wc ws' + (p.scene ? '' : ' noscene') + '" data-i="' + i + '" style="--ax:' + (p.ax || 0.5) + ';--k:' + (p.k || 1) + ';--dd:' + (i * 90) + 'ms"><div class="wc-in">' + body +
-        '<div class="ws-meta">No.0' + (i + 1) + ' · ' + p.kindCn + ' · ' + d.yr + '</div></div></div>';
+      return '<div class="wc ws' + (p.scene ? '' : ' noscene') + '" data-i="' + i + '" style="--ax:' + (p.ax || 0.5) + ';--k:' + (p.k || 1) + ';--lift:' + (p.lift || 0.09) + ';--dd:' + (i * 90) + 'ms"><div class="wc-in">' + body +
+        '</div></div>';
     }).join('');
     pips.innerHTML = PROJECTS.map(function () { return '<i></i>'; }).join('');
+    var rail = $('wRail'), tks = $('wTickets');
+    tks.innerHTML = PROJECTS.map(function (p, i) { return p.drink ? ticket(p, i, CARD[i]) : '<div class="tk"></div>'; }).join('');
+    var openT = 0;
+    function openTk(on) {
+      clearTimeout(openT);
+      if (on) { rail.classList.add('open'); track.classList.add('lift'); }
+      else openT = setTimeout(function () { rail.classList.remove('open'); track.classList.remove('lift'); }, 180);
+    }
+    track.addEventListener('mouseover', function (e) { var c = e.target.closest('.wc'); openTk(!!(c && c.classList.contains('on'))); });
+    track.addEventListener('mouseleave', function () { openTk(false); });
+    rail.addEventListener('mouseenter', function () { openTk(true); });
+    rail.addEventListener('mouseleave', function () { openTk(false); });
+    rail.addEventListener('click', function () { track.classList.toggle('lift', rail.classList.toggle('open')); });
     var cards = track.children;
 
     // ----- scroll position -> carousel -----
@@ -658,7 +687,9 @@
         cards[k].style.opacity = (1 - 0.5 * a).toFixed(2);
         cards[k].style.filter = 'brightness(' + (1 - 0.3 * a).toFixed(2) + ') saturate(' + (1 - 0.35 * a).toFixed(2) + ')';
         cards[k].classList.toggle('on', Math.abs(o) < 0.5);
+        var t = tks.children[k]; if (t) { t.style.transform = 'translateX(calc(-50% + ' + (o * 118).toFixed(2) + '%))'; t.style.opacity = Math.max(0, 1 - Math.abs(o) * 1.4).toFixed(2); t.classList.toggle('on', Math.abs(o) < 0.5); }
       }
+      if (Math.abs(p - Math.round(p)) > 0.15) { rail.classList.remove('open'); track.classList.remove('lift'); }
       var n = Math.round(p);
       if (n !== cur) { startWave(n > cur ? 1 : -1, n); cur = n; }
       for (var q = 0; q < N; q++) pips.children[q].classList.toggle('on', q === cur);
@@ -714,7 +745,7 @@
     }, { passive: true });
     track.addEventListener('click', function (e) {
       var c = e.target.closest('.wc'); if (!c) return;
-      var i = +c.dataset.i; if (i !== cur) glide(top0() + i * vh);
+      var i = +c.dataset.i; if (i !== cur) glide(top0() + i * vh); else if (!matchMedia('(hover: hover)').matches) track.classList.toggle('lift', rail.classList.toggle('open'));
     });
 
     // ----- background -----

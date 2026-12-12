@@ -273,3 +273,54 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 
 /* 寒蝉活黑体的「关」字形偏窄，单独加宽一点，和「于我」看起来一样宽 */
 .labels .squash-fix { display: inline-block; font-style: normal; transform: scaleX(1.14); transform-origin: 50% 50%; margin: 0 .04em; }
+
+/* 点单夹轨：页面正上方一根细钢条（压在场景后面，场景会挡住单子的下半截，更有空间感），每个作品的点单夹在上面。平时只露单头，鼠标移到场景上时整张单子往下展开（酒保在上面递下来） */
+.w-rail { position: absolute; z-index: 6; left: 50%; top: 22px; width: min(560px, 86vw); transform: translateX(-50%); }
+.rail-bar { position: absolute; left: 0; right: 0; top: 0; height: 9px; border-radius: 5px; z-index: 2;
+  background: linear-gradient(180deg, #f4f2ee 0%, #b9b6b0 35%, #7d7a76 70%, #a9a6a0 100%); box-shadow: 0 3px 6px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.8); }
+.rail-bar::before, .rail-bar::after { content: ''; position: absolute; top: -3px; width: 8px; height: 15px; border-radius: 3px; background: linear-gradient(180deg, #d9d6d0, #6f6c68); }
+.rail-bar::before { left: -4px; } .rail-bar::after { right: -4px; }
+.rail-tks { position: relative; height: 0; clip-path: inset(-20px 0 -2000px 0); }
+.tk { position: absolute; left: 50%; top: 4px; width: min(510px, 84vw); transform: translateX(-50%); transition: opacity .2s; }
+.tk:empty { display: none; }
+.tk-clip { position: absolute; z-index: 3; left: 50%; top: -6px; width: 34px; height: 16px; transform: translateX(-50%); border-radius: 3px 3px 5px 5px;
+  background: linear-gradient(180deg, #e9e6e0, #8d8a85); box-shadow: 0 2px 3px rgba(0,0,0,.4); }
+.tk-clip::after { content: ''; position: absolute; left: 7px; right: 7px; bottom: 4px; height: 2px; background: rgba(0,0,0,.35); border-radius: 1px; }
+.tk-paper { --u: 11px; position: relative; color: #221d1b; font-family: 'Noto Sans SC', sans-serif; font-size: var(--u); line-height: 1.45; padding: 14px 22px 0;
+  background: radial-gradient(120% 70% at 25% 0%, rgba(255,255,255,.6), transparent 60%), repeating-linear-gradient(0deg, rgba(0,0,0,.018) 0 1px, transparent 1px 3px), #F3EEE4;
+  box-shadow: 0 10px 24px rgba(0,0,0,.4); transform-origin: 50% 0; transform: rotate(-.6deg);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+  padding-bottom: 12px; }
+.w-rail.open .tk.on .tk-paper { animation: tkSwing .7s cubic-bezier(.3,1.4,.5,1); }
+@keyframes tkSwing { 0% { transform: rotate(-.6deg); } 35% { transform: rotate(1.4deg); } 100% { transform: rotate(-.6deg); } }
+.tk-top { display: flex; justify-content: space-between; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 10px; letter-spacing: .18em; opacity: .55; padding-bottom: 6px; border-bottom: 1.5px solid rgba(34,29,27,.85); white-space: nowrap; }
+.tk-top span:last-child { color: var(--ac); opacity: 1; overflow: hidden; text-overflow: ellipsis; }
+.tk-main { display: flex; align-items: flex-end; gap: 14px; padding-top: 8px; }
+.tk-ttl { flex: 0 0 auto; }
+.tk-ttl b { display: block; font-family: 'HuoHei', 'Noto Sans SC', sans-serif; font-weight: 400; font-size: 27px; line-height: 1.05; letter-spacing: .03em; color: var(--ac); }
+.tk-ttl i, .tk-drink i { display: block; font-family: 'Barlow Condensed', sans-serif; font-style: normal; font-weight: 600; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.tk-drink { flex: 1; min-width: 0; padding-left: 14px; border-left: 1px dashed rgba(34,29,27,.45); }
+.tk-drink b { display: block; font-weight: 500; font-size: 14px; }
+.tk-x { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; }
+.tk-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.2,.8,.25,1); }
+.tk-body { overflow: hidden; min-height: 0; }
+.w-rail.open .tk.on .tk-more { grid-template-rows: 1fr; }
+.tk-cols { display: grid; grid-template-columns: 1.1fr 1.2fr .9fr; gap: 18px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(34,29,27,.45); }
+.tk-sec em { display: block; font-style: normal; font-family: 'Barlow Condensed', 'Noto Sans SC', sans-serif; font-weight: 600; font-size: 9.5px; letter-spacing: .16em; opacity: .55; margin-bottom: 3px; }
+.tk-sec em.tk-k { margin-top: 0; }
+.tk-sec ul { list-style: none; margin: 0; padding: 0; }
+.tk-sec li { display: flex; align-items: baseline; gap: 5px; }
+.tk-sec li i { flex: 1; border-bottom: 1px dotted rgba(34,29,27,.5); transform: translateY(-.25em); }
+.tk-sec li b { font-weight: 500; color: var(--ac); font-size: 10px; }
+.tk-sec p { margin: 0; }
+.tk-note { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(34,29,27,.45); font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 500; font-size: 12.5px; line-height: 1.3; }
+.tk-ft { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .26em; }
+.tk-bar { flex: 1; height: 18px; background: repeating-linear-gradient(90deg, #221d1b 0 1px, transparent 1px 3px, #221d1b 3px 5px, transparent 5px 6px, #221d1b 6px 7px, transparent 7px 10px); opacity: .85; }
+.w-rail.open .tk.on { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .tk-more { transition: none; } .w-rail.open .tk.on .tk-paper { animation: none; } }
+@media (max-width: 760px) { .w-rail { top: 64px; } }
+
+/* 单子展开时，当前场景往下让一点，单子露出更多，但下半截仍压在场景后面 */
+.wc.ws .wc-in { transition: transform .6s cubic-bezier(.2,.8,.25,1); }
+.w-track.lift .wc.ws.on .wc-in { transform: translateY(calc(var(--sh) * var(--lift, .09))); }
+@media (max-width: 560px) { .tk-cols { grid-template-columns: 1fr 1fr; } .tk-cols .tk-sec:last-child { grid-column: span 2; } }
