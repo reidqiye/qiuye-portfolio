@@ -660,16 +660,33 @@
     var rail = $('wRail'), tks = $('wTickets');
     tks.innerHTML = PROJECTS.map(function (p, i) { return p.drink ? ticket(p, i, CARD[i]) : '<div class="tk"></div>'; }).join('');
     var openT = 0;
+    // the paper only exists while you hover; turning the page rolls the old one up into the clip
+    // and drops the next one once the new work has settled, so the slip always follows the page
+    var mx = -1, my = -1, canHover = matchMedia('(hover: hover)').matches, wasSettled = false;
+    addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
+    function syncTk() {
+      var p = prog(), n = Math.round(p), settled = Math.abs(p - n) < 0.06;
+      // the page moved under a still mouse: once the new work has landed, check what the pointer is over now
+      if (settled && !wasSettled && canHover && mx >= 0) {
+        var el = document.elementFromPoint(mx, my);
+        rail.classList.toggle('open', !!(el && (el.closest('.wc.on') || el.closest('#wRail'))));
+      }
+      wasSettled = settled;
+      var show = rail.classList.contains('open') && settled ? n : -1;
+      for (var k = 0; k < tks.children.length; k++) tks.children[k].classList.toggle('show', k === show);
+      track.classList.toggle('lift', show >= 0);
+    }
     function openTk(on) {
       clearTimeout(openT);
-      if (on) { rail.classList.add('open'); track.classList.add('lift'); }
-      else openT = setTimeout(function () { rail.classList.remove('open'); track.classList.remove('lift'); }, 180);
+      if (!wasSettled) return;                                  // ignore the pointer while the page is turning
+      if (on) { rail.classList.add('open'); syncTk(); }
+      else openT = setTimeout(function () { rail.classList.remove('open'); syncTk(); }, 180);
     }
     track.addEventListener('mouseover', function (e) { var c = e.target.closest('.wc'); openTk(!!(c && c.classList.contains('on'))); });
     track.addEventListener('mouseleave', function () { openTk(false); });
     rail.addEventListener('mouseenter', function () { openTk(true); });
     rail.addEventListener('mouseleave', function () { openTk(false); });
-    rail.addEventListener('click', function () { track.classList.toggle('lift', rail.classList.toggle('open')); });
+    rail.addEventListener('click', function () { rail.classList.toggle('open'); syncTk(); });
     var cards = track.children;
 
     // ----- scroll position -> carousel -----
@@ -687,9 +704,8 @@
         cards[k].style.opacity = (1 - 0.5 * a).toFixed(2);
         cards[k].style.filter = 'brightness(' + (1 - 0.3 * a).toFixed(2) + ') saturate(' + (1 - 0.35 * a).toFixed(2) + ')';
         cards[k].classList.toggle('on', Math.abs(o) < 0.5);
-        var t = tks.children[k]; if (t) { t.style.transform = 'translateX(calc(-50% + ' + (o * 118).toFixed(2) + '%))'; t.style.opacity = Math.max(0, 1 - Math.abs(o) * 1.4).toFixed(2); t.classList.toggle('on', Math.abs(o) < 0.5); }
       }
-      if (Math.abs(p - Math.round(p)) > 0.15) { rail.classList.remove('open'); track.classList.remove('lift'); }
+      syncTk();
       var n = Math.round(p);
       if (n !== cur) { startWave(n > cur ? 1 : -1, n); cur = n; }
       for (var q = 0; q < N; q++) pips.children[q].classList.toggle('on', q === cur);
@@ -745,7 +761,7 @@
     }, { passive: true });
     track.addEventListener('click', function (e) {
       var c = e.target.closest('.wc'); if (!c) return;
-      var i = +c.dataset.i; if (i !== cur) glide(top0() + i * vh); else if (!matchMedia('(hover: hover)').matches) track.classList.toggle('lift', rail.classList.toggle('open'));
+      var i = +c.dataset.i; if (i !== cur) glide(top0() + i * vh); else if (!matchMedia('(hover: hover)').matches) { rail.classList.toggle('open'); syncTk(); }
     });
 
     // ----- background -----
