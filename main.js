@@ -4,10 +4,10 @@
 
   // ---------- Content ----------
   var PROJECTS = [
-    { name: 'The Path of Rose', cn: '寻玫瑰', drink: ['玫瑰香槟', 'Rosé Champagne'], flavor: 'SWEET · THORNY · FAIRYTALE', ac: '#C2455E', lift: 0.09, scene: 'assets/scene_rose.webp', ax: 0.448, kindCn: '四人团队 · 3D 解谜', kind: 'TEAM OF 4 · 3D PUZZLE', note: 'Sweet with thorns — a journey through The Little Prince.', tools: 'Blender · 3D 游戏引擎 · 关卡设计', img: 'assets/cover-path-of-rose.webp', desc: '以《小王子》为蓝本、以“爱的诠释”为主题的 3D 解谜冒险：在房子与花园间寻找玫瑰，穿过魔法传送门解开谜题。', role: '组长 · 第二关关卡设计 · 动画' },
-    { name: 'The Second Chance', cn: '没有下次', drink: ['纯饮威士忌', 'Whisky, Neat'], flavor: 'BITTER · STRONG · LINGERING', ac: '#B5762A', lift: 0.12, scene: 'assets/scene_second.webp', ax: 0.52, k: 1.25, kindCn: '个人作品 · 叙事解谜', kind: 'SOLO · NARRATIVE GAME', note: 'Bitter, served neat — who gets to grant a second chance?', tools: 'RPG Maker · Blender · Unreal · Ai · Ps', img: 'assets/cover-second-chance.webp', desc: '一款关于宽恕的解谜叙事游戏：罪人可以重新开始，可受害者呢？核心理念是，第二次机会应该由受害者决定。', role: '独立完成：策划、关卡、美术、开发' },
-    { name: 'Oops! Wrong Choice', cn: '哎呀，选错了？', drink: ['粉红金汤力', 'Pink Gin & Tonic'], flavor: 'FIZZY · SWEET & SOUR · SURPRISE', ac: '#2C8BA6', lift: 0.09, scene: 'assets/scene_oops.webp', ax: 0.495, k: 1.22, kindCn: '双人合作 · 互动装置', kind: 'DUO · INSTALLATION', note: 'Fizzy and unpredictable — every jump leaves a mark.', tools: 'Blender · Python · Arduino · Unreal', img: 'assets/cover-oops.webp', desc: '一件用身体操控的互动游戏装置：你做的每个选择都会在人生上留下印记，映照出你的价值观与身份。', role: '游戏设计 · 场景搭建 · 玩法蓝图 · Arduino 跳跃代码' },
-    { name: 'On The Way to Work', cn: '上班路上', drink: ['浓缩马天尼', 'Espresso Martini'], flavor: 'AWAKE · BITTERSWEET · LONG FINISH', ac: '#D9285C', lift: 0.05, scene: 'assets/scene_work.webp', ax: 0.486, k: 1.53, kindCn: '桌游 · UNESCO 项目', kind: 'BOARD GAME · UNESCO', note: 'A strong pick-me-up — a board game about entering the job market.', tools: '卡牌设计 · 规则设计 · 用户研究', img: 'assets/cover-on-the-way.webp', desc: '联合国教科文组织青年教育研究（Centre ART FOR 2023）项目中的桌游，探讨年轻人走向职场的路，获 UNESCO 认证。', role: '游戏设计 · 桌游美术 · 2024 年 5–6 月' }
+    { name: 'The Path of Rose', cn: '寻玫瑰', drink: ['玫瑰香槟', 'Rosé Champagne'], flavor: 'SWEET · THORNY · FAIRYTALE', ac: '#C2455E', doodle: 'assets/doodle1.webp', lift: 0.09, scene: 'assets/scene_rose.webp', ax: 0.448, kindCn: '四人团队 · 3D 解谜', kind: 'TEAM OF 4 · 3D PUZZLE', note: 'Sweet with thorns — a journey through The Little Prince.', tools: 'Blender · 3D 游戏引擎 · 关卡设计', img: 'assets/cover-path-of-rose.webp', desc: '以《小王子》为蓝本、以“爱的诠释”为主题的 3D 解谜冒险：在房子与花园间寻找玫瑰，穿过魔法传送门解开谜题。', role: '组长 · 第二关关卡设计 · 动画' },
+    { name: 'The Second Chance', cn: '没有下次', drink: ['纯饮威士忌', 'Whisky, Neat'], flavor: 'BITTER · STRONG · LINGERING', ac: '#B5762A', doodle: 'assets/doodle2.webp', ds: 2.1, lift: 0.12, scene: 'assets/scene_second.webp', ax: 0.52, k: 1.25, kindCn: '个人作品 · 叙事解谜', kind: 'SOLO · NARRATIVE GAME', note: 'Bitter, served neat — who gets to grant a second chance?', tools: 'RPG Maker · Blender · Unreal · Ai · Ps', img: 'assets/cover-second-chance.webp', desc: '一款关于宽恕的解谜叙事游戏：罪人可以重新开始，可受害者呢？核心理念是，第二次机会应该由受害者决定。', role: '独立完成：策划、关卡、美术、开发' },
+    { name: 'Oops! Wrong Choice', cn: '哎呀，选错了？', drink: ['粉红金汤力', 'Pink Gin & Tonic'], flavor: 'FIZZY · SWEET & SOUR · SURPRISE', ac: '#2C8BA6', doodle: 'assets/doodle3.webp', ds: 2.1, lift: 0.09, scene: 'assets/scene_oops.webp', ax: 0.495, k: 1.22, kindCn: '双人合作 · 互动装置', kind: 'DUO · INSTALLATION', note: 'Fizzy and unpredictable — every jump leaves a mark.', tools: 'Blender · Python · Arduino · Unreal', img: 'assets/cover-oops.webp', desc: '一件用身体操控的互动游戏装置：你做的每个选择都会在人生上留下印记，映照出你的价值观与身份。', role: '游戏设计 · 场景搭建 · 玩法蓝图 · Arduino 跳跃代码' },
+    { name: 'On The Way to Work', cn: '上班路上', drink: ['浓缩马天尼', 'Espresso Martini'], flavor: 'AWAKE · BITTERSWEET · LONG FINISH', ac: '#D9285C', doodle: 'assets/doodle4.webp', ds: 2.3, lift: 0.05, scene: 'assets/scene_work.webp', ax: 0.486, k: 1.53, kindCn: '桌游 · UNESCO 项目', kind: 'BOARD GAME · UNESCO', note: 'A strong pick-me-up — a board game about entering the job market.', tools: '卡牌设计 · 规则设计 · 用户研究', img: 'assets/cover-on-the-way.webp', desc: '联合国教科文组织青年教育研究（Centre ART FOR 2023）项目中的桌游，探讨年轻人走向职场的路，获 UNESCO 认证。', role: '游戏设计 · 桌游美术 · 2024 年 5–6 月' }
   ];
 
   // ---------- Settings (tweak here) ----------
@@ -634,18 +634,18 @@
     // only the ticket's head shows; hovering the scene (or the ticket) unrolls the rest downwards,
     // as if the bartender above were handing it down to you.
     function ticket(p, i, d) {
-      var tools = p.tools.split('·').map(function (t) { return '<li><span>' + t.trim() + '</span><i></i><b>✓</b></li>'; }).join('');
+      var tools = p.tools.split('·').map(function (t) { return '<li>' + t.trim() + '<i></i></li>'; }).join('');
+      var fl = p.flavor.split(' · ').join('<br>');
       return '<div class="tk" style="--ac:' + p.ac + '"><span class="tk-clip"></span><div class="tk-paper">' +
-        '<div class="tk-head"><div class="tk-top"><span>No.0' + (i + 1) + '</span><span>' + p.flavor + '</span></div>' +
-        '<div class="tk-main"><div class="tk-ttl"><b>' + p.cn + '</b><i>' + p.name + '</i></div>' +
-        '<div class="tk-drink"><b>' + p.drink[0] + '</b><i>' + p.drink[1] + '</i></div><span class="tk-x">× 1</span></div></div>' +
-        '<div class="tk-more"><div class="tk-body">' +
-          '<div class="tk-cols"><div class="tk-sec"><em>原料 INGREDIENTS</em><ul>' + tools + '</ul></div>' +
-          '<div class="tk-sec"><em>调酒师 BARTENDER</em><p>' + p.role + '</p></div>' +
-          '<div class="tk-sec"><em class="tk-k">类型 TYPE</em><p>' + p.kindCn + '</p><p>' + d.yr + '</p></div></div>' +
+        '<div class="tk-stub"><span class="tk-v">TONIGHT&#8217;S MENU</span><small>ORDER</small>' +
+          '<div class="tk-no">0' + (i + 1) + (p.doodle ? '<img class="tk-doodle" src="' + p.doodle + '" alt="" style="height:' + ((p.ds || 1.85) * 100) + '%">' : '') + '</div><small>' + d.yr + '</small></div>' +
+        '<div class="tk-main">' +
+          '<div class="tk-t"><div><b>' + p.cn + '</b><i>' + p.name + '</i></div><div class="tk-fl">' + fl + '</div></div>' +
+          '<div class="tk-drink"><span><b>' + p.drink[0] + '</b><i>' + p.drink[1] + '</i></span><span>× 1</span></div>' +
+          '<div class="tk-cols"><div><em>原料 INGREDIENTS</em><ul>' + tools + '</ul></div>' +
+          '<div><em>调酒师 BARTENDER</em><p>' + p.role + '</p><em>类型 TYPE</em><p>' + p.kindCn + '</p></div></div>' +
           '<div class="tk-note">&#8220;' + p.note + '&#8221;</div>' +
-          '<div class="tk-ft"><span class="tk-bar"></span><span>HEY, LET&#8217;S SIP</span></div>' +
-        '</div></div></div></div>';
+        '</div></div></div>';
     }
     // each work = its low-poly scene (with Qiuye's own lettering baked in); placeholder until the scene exists
     track.innerHTML = PROJECTS.map(function (p, i) {
