@@ -662,10 +662,10 @@
     var openT = 0;
     // the paper only exists while you hover; turning the page rolls the old one up into the clip
     // and drops the next one once the new work has settled, so the slip always follows the page
-    var mx = -1, my = -1, canHover = matchMedia('(hover: hover)').matches, wasSettled = false;
+    var mx = -1, my = -1, canHover = matchMedia('(hover: hover)').matches, wasSettled = false, entering = false;
     addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; }, { passive: true });
     function syncTk() {
-      var p = prog(), n = Math.round(p), settled = Math.abs(p - n) < 0.06;
+      var p = prog(), n = Math.round(p), settled = Math.abs(p - n) < 0.06 && !entering;   // no slip until the entrance has finished
       // the page moved under a still mouse: once the new work has landed, check what the pointer is over now
       if (settled && !wasSettled && canHover && mx >= 0) {
         var el = document.elementFromPoint(mx, my);
@@ -928,12 +928,14 @@
       spot: function () { if (!W) size(); return { x: W / 2, y: H * CFG.posY, r: CFG.radius * Math.min(W || innerWidth, H || innerHeight) }; },
       lightCol: function () { return LIGHTS[cur]; },
       titleBox: function () { var b = $('wTitle').getBoundingClientRect(); return { x: b.left, y: b.top + b.height / 2, h: b.height }; },
-      prepare: function () { $('wTitle').style.opacity = 0; track.classList.remove('drop'); track.classList.add('await'); },
+      prepare: function () { $('wTitle').style.opacity = 0; track.classList.remove('drop'); track.classList.add('await'); rail.classList.add('away'); rail.classList.remove('open'); entering = true; syncTk(); },
       enter: function () { size(); layout(); onScreen = true; wake(); },
       showTitle: function () { $('wTitle').style.opacity = 1; },
       drop: function () {
+        for (var k = 0; k < N; k++) cards[k].style.setProperty('--side', k < cur ? -1 : 1);
         track.classList.remove('await'); void track.offsetWidth; track.classList.add('drop');
-        setTimeout(function () { track.classList.remove('drop'); }, 1500);
+        setTimeout(function () { rail.classList.remove('away'); }, 650);              // the rail drops in once the scene is lit
+        setTimeout(function () { track.classList.remove('drop'); entering = false; wasSettled = false; syncTk(); }, 1450);
       },
       layout: layout
     };
