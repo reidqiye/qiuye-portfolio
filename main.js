@@ -703,7 +703,7 @@
     }
 
     // 小画出场：橙色乱码闪烁 → 一格格定成字符 → 原画显出来（A 乱码显影）
-    var ascTok = 0, ascCache = {}, RAMP = ' .:-=+*#%@', GL = '#$%&*+=<>/\\|[]{}?!~^01';
+    var ascTok = 0, ascCache = {}, RAMP = ' .:-=+*#%@', AGL = '+-=*/\\|<>#:!?^~[]';
     function hrnd(s) { s = Math.sin(s * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
     function sm(t) { return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); }
     function asciiIn(img) {
@@ -713,39 +713,54 @@
       function go() {
         if (tok !== ascTok) return;
         var W = img.offsetWidth, H = img.offsetHeight; if (!W || !H) { img.style.opacity = ''; img.classList.remove('asc'); return; }
-        var cell = Math.max(7, Math.round(H / 22)), cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+        var cell = Math.max(6, Math.round(H / 28)), cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
         var key = img.src + '|' + cols + 'x' + rows, v = ascCache[key];
         if (!v) {
-          var sc = document.createElement('canvas'); sc.width = cols; sc.height = rows;
+          var d = null, sc = document.createElement('canvas'); sc.width = cols; sc.height = rows;
           var sx = sc.getContext('2d'); sx.drawImage(img, 0, 0, cols, rows);
-          var d = sx.getImageData(0, 0, cols, rows).data; v = [];
-          for (var i = 0; i < cols * rows; i++) v.push(d[i * 4 + 3] / 255 * (1 - (d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2]) / 765 * .6));
+          try { d = sx.getImageData(0, 0, cols, rows).data; } catch (err) { d = null; }   // file:// 打开时浏览器不让读像素
+          v = []; v.mask = !d;
+          for (var i = 0; i < cols * rows; i++) {
+            var a = d ? d[i * 4 + 3] / 255 * (1 - (d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2]) / 765 * .6) : .3 + hrnd(i + 7) * .5;
+            if (a >= .06) v.push({ x: (i % cols) * cell, y: ((i / cols) | 0) * cell, c: RAMP[Math.min(9, Math.round(a * 9))], ap: hrnd(i + 99) * .3, lk: .2 + hrnd(i) * .4, g: (i * 7) % AGL.length });
+          }
           ascCache[key] = v;
         }
         var cv = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1);
         cv.className = 'wm-asc'; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
         img.parentNode.appendChild(cv);
         var x = cv.getContext('2d'); x.scale(dpr, dpr); x.font = (cell * 1.15) + 'px ui-monospace, Menlo, monospace'; x.textBaseline = 'top';
-        var t0 = performance.now() + 250, DUR = 1300;
+        var t0 = performance.now() + 200, DUR = 1500, LV = [.25, .5, .75, 1];
         (function f(now) {
           if (tok !== ascTok || !cv.isConnected) { cv.remove(); return; }
           var t = (now - t0) / DUR;
           if (t >= 1) { cv.remove(); img.style.opacity = ''; img.classList.remove('asc'); return; }
           x.clearRect(0, 0, W, H);
           if (t > 0) {
-            img.style.opacity = sm((t - .55) / .35);
-            var chA = 1 - sm((t - .7) / .3), fl = Math.floor(now / 55);
-            for (var i = 0; i < v.length; i++) {
-              var a = v[i]; if (a < .06 || t < hrnd(i + 99) * .25) continue;
-              var locked = t > .1 + hrnd(i) * .45;
-              x.globalAlpha = chA * (locked ? .9 : .85); x.fillStyle = locked ? '#272523' : '#DA6F41';
-              x.fillText(locked ? RAMP[Math.min(9, Math.round(a * 9))] : GL[(fl + i * 7) % GL.length], (i % cols) * cell, ((i / cols) | 0) * cell);
+            img.style.opacity = sm((t - .45) / .45);              // 原画慢慢浮上来，和字符有一大段重叠
+            var chA = 1 - sm((t - .55) / .45), fl = Math.floor(now / 90);
+            // 每格先淡入（橙色乱码），到时间后用 0.12 的时长从乱码渐变成字符；按颜色 + 4 档透明度分批画，减少状态切换
+            for (var pass = 0; pass < 2; pass++) {
+              x.fillStyle = pass ? '#272523' : '#DA6F41';
+              for (var L = 0; L < 4; L++) {
+                x.globalAlpha = LV[L] * chA * .9; if (x.globalAlpha < .01) continue;
+                for (var k = 0; k < v.length; k++) {
+                  var e = v[k], fin = sm((t - e.ap) / .1); if (fin <= 0) continue;
+                  var m = sm((t - e.lk) / .12), w = pass ? m * fin : (1 - m) * fin;   // 乱码 → 字符的交叉淡化
+                  if (w <= 0 || Math.min(3, Math.ceil(w * 4) - 1) !== L) continue;
+                  x.fillText(pass ? e.c : AGL[(fl + e.g) % AGL.length], e.x, e.y);
+                }
+              }
+            }
+            if (v.mask) {   // 读不到像素时：整格铺字符，再用小画本身当蒙版裁出形状
+              x.save(); x.globalAlpha = 1; x.globalCompositeOperation = 'destination-in'; x.drawImage(img, 0, 0, W, H); x.restore();
             }
           }
           requestAnimationFrame(f);
         })(performance.now());
       }
-      if (img.complete && img.naturalWidth) requestAnimationFrame(go); else img.addEventListener('load', go, { once: true });
+      function safe() { try { go(); } catch (err) { img.style.opacity = ''; img.classList.remove('asc'); } }
+      if (img.complete && img.naturalWidth) requestAnimationFrame(safe); else img.addEventListener('load', safe, { once: true });
     }
     menu.addEventListener('click', function (e) {
       var b = e.target.closest('.wm-go'); if (!b) return;

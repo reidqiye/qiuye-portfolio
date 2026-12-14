@@ -349,10 +349,10 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 
 /* ---------- 酒单：托盘外一圈环形字 + 左右两块印出来的文字（取代夹轨上拉下来的单子） ---------- */
 .w-rail { display: none; }
-.wm-ring { position: absolute; left: 50%; top: 52%; width: calc(var(--dr) / .8233 + 60px); height: calc(var(--dr) / .8233 + 60px); z-index: 1; overflow: visible;
+.wm-ring { position: absolute; left: 50%; top: 52%; --rs: min(calc(var(--dr) / .8233 + 150px), calc(96vh - 40px)); width: var(--rs); height: var(--rs);   /* D：离托盘留一道空，矮屏幕时自动收小，不会被切 */ z-index: 1; overflow: visible;
   opacity: 0; transform: translate(-50%, -50%) rotate(-40deg); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
 .wm-ring.in { opacity: 1; transform: translate(-50%, -50%) rotate(0deg); transition: opacity .6s ease .1s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
-.wm-ring text { font-family: 'Anton', sans-serif; font-size: 17px; letter-spacing: 3px; fill: #272523; }
+.wm-ring text { font-family: 'Anton', sans-serif; font-size: 14px; letter-spacing: 4px; fill: #8C7A60; filter: drop-shadow(1.6px 1.2px 0 rgba(218,111,65,.75)); }   /* 卡其 + 橙色错版，像印上去的 */
 .wm-spin { animation: wmSpin 140s linear infinite; }
 @keyframes wmSpin { to { transform: rotate(360deg); } }
 

@@ -10,7 +10,6 @@
 .qf-m .u  { stroke: var(--qf-paper, #E9E7DB); stroke-width: 3.4; opacity: 0; }
 .qf.qf-big .qf-c .u { opacity: .45; }
 .qf.qf-big .qf-c .k, .qf.qf-big .qf-c .o { stroke-width: 1.8; }
-.qf.qf-dark { --qf-paper: #1b1630; }
 .qf-m .k2 { stroke: var(--qf-ink); stroke-width: 1.3; opacity: 0; transition: opacity .3s .1s; }
 .qf.qf-big .qf-c .k2 { opacity: 0; }
 

@@ -51,18 +51,21 @@
   }
   setL(18);
 
-  function accentFor(el) {
-    var card = (el && el.closest('.wc')) || document.querySelector('.wc.ws.on');
-    var tks = document.querySelectorAll('#wTickets .tk');
-    var tk = card ? tks[+card.dataset.i] : null;
-    return tk ? getComputedStyle(tk).getPropertyValue('--ac').trim() : '#DA6F41';
+  // 框的颜色跟着按钮背后真实的背景色走：浅底用墨黑框，深底用米白框
+  function bgOf(el) {
+    for (var n = el && el.parentElement; n; n = n.parentElement) {
+      var m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+      if (m && (m.length < 4 || +m[3] > .5)) return [+m[0], +m[1], +m[2]];
+    }
+    return [233, 231, 219];
   }
   function applyTheme(el) {
-    var dark = !!(el && el.closest('#works'));
-    var key = dark ? 'd' + accentFor(el) : 'l';
+    var c = bgOf(el), dark = (c[0] * .299 + c[1] * .587 + c[2] * .114) / 255 < .5;
+    var key = (dark ? 'd' : 'l') + c.join(',');
     if (key === theme) return; theme = key;
     root.style.setProperty('--qf-ink', dark ? '#E9E7DB' : '#272523');
-    root.style.setProperty('--qf-col', dark ? accentFor(el) : '#DA6F41');
+    root.style.setProperty('--qf-col', '#DA6F41');
+    root.style.setProperty('--qf-paper', 'rgb(' + c.join(',') + ')');   // 框底下那圈衬边 = 背景本身的颜色
     root.classList.toggle('qf-dark', dark);
   }
 
