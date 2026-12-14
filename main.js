@@ -456,7 +456,7 @@
     var aX = lerp(x0 - w1, hd.x, f), aY = lerp(y0 - lh / 2, hd.y, f);
     var bX = lerp(x0 - w2, hd.x + w1 + sp1, f), bY = lerp(y0 + lh / 2, hd.y, f);
     ctx.textAlign = 'left';
-    ctx.fillStyle = mix('#272523', '#E9E7DB', clamp01(f * 1.6));
+    ctx.fillStyle = '#272523';                                 // stays ink: the title lands on the mint wall
     var tail = clamp01((t - SHRINK0 - SHRINK_MS * 0.8) / 160);
     ctx.globalAlpha = 1 - tail;
     ctx.fillText("TONIGHT'S", aX, aY); ctx.fillText('MENU', bX, bY);
@@ -603,7 +603,7 @@
   // Scroll: the section pins; each wheel step moves exactly one card (snap B).
   var WK = (function () {
     var CFG = { radius: 0.45, soft: 0.23, bright: 1, room: 0.36, posY: 0.5, vig: 0.78, haze: 0.32, grain: 0.06,
-      dots: 1, cell: 22, size: 0.49, density: 0.55, jitter: 0.35, mouseR: 80, bubbles: 7, waveMs: 1950, band: 0.16, rough: 0.66 };
+      dots: 0, cell: 22, size: 0.49, density: 0.55, jitter: 0.35, mouseR: 0, bubbles: 7, waveMs: 1950, band: 0.16, rough: 0.66 };
     var LIGHTS = ['#c6e89c', '#fddd3a', '#e39aaa', '#ec2c64'];
     var DARKS = ['#50071f', '#002366', '#173f55', '#131313'];
     var CARD = [
@@ -646,6 +646,7 @@
           '<div class="tk-cols"><div><em>原料 INGREDIENTS</em><ul>' + tools + '</ul></div>' +
           '<div><em>调酒师 BARTENDER</em><p>' + nw(p.role) + '</p><em>类型 TYPE</em><p>' + nw(p.kindCn) + '</p></div></div>' +
           '<div class="tk-note">&#8220;' + p.note + '&#8221;</div>' +
+          '<div class="tk-go"><span>点这杯 · 进入作品</span><b>CLICK THE GLASS &#8594;</b></div>' +
         '</div></div></div>';
     }
     // each work = its low-poly scene (with Qiuye's own lettering baked in); placeholder until the scene exists
@@ -658,6 +659,98 @@
         '</div></div>';
     }).join('');
     pips.innerHTML = PROJECTS.map(function () { return '<i></i>'; }).join('');
+    // 纸面 + 一个圆：米白纸底，当前这杯酒背后一个平涂的大圆（首页的墨色），翻页时圆换颜色
+    // 每杯酒一个圆托盘（Qiuye 用 AI 按首页风格生成），翻页时换托盘；DISC = 托盘中间的底色（首页倒酒转场缩成的圆会变成它）
+    var DISC = ['#272523', '#E9CFB2', '#DA6F41', '#96B99B'];
+    var wall = document.createElement('div'); wall.className = 'w-wall'; wall.setAttribute('aria-hidden', 'true');
+    wall.innerHTML = PROJECTS.map(function (p, i) { return '<img class="w-tray" src="assets/tray_' + (i % 4 + 1) + '.webp" alt="">'; }).join('') + '<div class="w-disc"></div>';
+    pin.insertBefore(wall, track);
+    var disc = wall.querySelector('.w-disc'), trays = wall.querySelectorAll('.w-tray');
+    trays[0].classList.add('on');
+    var ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ring.setAttribute('class', 'wm-ring'); ring.setAttribute('viewBox', '-400 -400 800 800'); ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<defs><path id="wmPath" d="M0,-372 a372,372 0 1,1 -0.1,0"/></defs><g class="wm-spin"><text textLength="2330" lengthAdjust="spacing"><textPath href="#wmPath"></textPath></text></g>';
+    wall.appendChild(ring);
+    var menu = document.createElement('div'); menu.className = 'w-menu';
+    menu.innerHTML = '<div class="wm-l"></div><div class="wm-r"></div>';
+    pin.appendChild(menu);
+    var menuAt = -1;
+    function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function fillMenu(i) {
+      var p = PROJECTS[i], no = (i < 9 ? '0' : '') + (i + 1);
+      var words = (p.drink[1] + ' · ' + p.flavor + ' · No.' + no + ' · ').toUpperCase();
+      var reps = Math.max(2, Math.round(170 / words.length)), all = ''; for (var q = 0; q < reps; q++) all += words;
+      ring.querySelector('textPath').textContent = all;
+      menu.style.setProperty('--ac', p.ac);
+      menu.querySelector('.wm-l').innerHTML =
+        '<div class="wm-no">' + no + (p.doodle ? '<img src="' + p.doodle + '" alt="" style="height:' + ((p.ds || 1.85) * 108) + '%">' : '') + '</div>' +
+        '<span class="wm-k">No.' + no + ' · TONIGHT&#8217;S MENU</span>' +
+        '<b class="wm-t">' + esc(p.cn) + '</b><i class="wm-e">' + esc(p.name) + '</i>' +
+        '<p class="wm-d">' + esc(p.desc) + '</p>';
+      menu.querySelector('.wm-r').innerHTML =
+        '<span class="wm-fl">' + esc(p.flavor) + '</span>' +
+        '<dl><div><dt>调酒师 BARTENDER</dt><dd>' + esc(p.role) + '</dd></div><div><dt>原料 INGREDIENTS</dt><dd>' + esc(p.tools) + '</dd></div><div><dt>类型 TYPE</dt><dd>' + esc(p.kindCn) + '</dd></div></dl>' +
+        '<button class="wm-go" type="button" data-i="' + i + '">点这杯 · CLICK THE GLASS &#8594;</button>';
+    }
+    function menuSync(settled, n) {
+      if (!settled) { if (menu.classList.contains('in')) { menu.classList.remove('in'); ring.classList.remove('in'); } return; }
+      if (menuAt !== n || !menu.classList.contains('in')) {
+        menuAt = n; fillMenu(n);
+        menu.classList.remove('in'); ring.classList.remove('in'); void menu.offsetWidth;
+        menu.classList.add('in'); ring.classList.add('in');
+        asciiIn(menu.querySelector('.wm-no img'));
+      }
+    }
+
+    // 小画出场：橙色乱码闪烁 → 一格格定成字符 → 原画显出来（A 乱码显影）
+    var ascTok = 0, ascCache = {}, RAMP = ' .:-=+*#%@', GL = '#$%&*+=<>/\\|[]{}?!~^01';
+    function hrnd(s) { s = Math.sin(s * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+    function sm(t) { return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t); }
+    function asciiIn(img) {
+      var tok = ++ascTok;
+      if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      img.classList.add('asc'); img.style.opacity = 0;
+      function go() {
+        if (tok !== ascTok) return;
+        var W = img.offsetWidth, H = img.offsetHeight; if (!W || !H) { img.style.opacity = ''; img.classList.remove('asc'); return; }
+        var cell = Math.max(7, Math.round(H / 22)), cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+        var key = img.src + '|' + cols + 'x' + rows, v = ascCache[key];
+        if (!v) {
+          var sc = document.createElement('canvas'); sc.width = cols; sc.height = rows;
+          var sx = sc.getContext('2d'); sx.drawImage(img, 0, 0, cols, rows);
+          var d = sx.getImageData(0, 0, cols, rows).data; v = [];
+          for (var i = 0; i < cols * rows; i++) v.push(d[i * 4 + 3] / 255 * (1 - (d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2]) / 765 * .6));
+          ascCache[key] = v;
+        }
+        var cv = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1);
+        cv.className = 'wm-asc'; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+        img.parentNode.appendChild(cv);
+        var x = cv.getContext('2d'); x.scale(dpr, dpr); x.font = (cell * 1.15) + 'px ui-monospace, Menlo, monospace'; x.textBaseline = 'top';
+        var t0 = performance.now() + 250, DUR = 1300;
+        (function f(now) {
+          if (tok !== ascTok || !cv.isConnected) { cv.remove(); return; }
+          var t = (now - t0) / DUR;
+          if (t >= 1) { cv.remove(); img.style.opacity = ''; img.classList.remove('asc'); return; }
+          x.clearRect(0, 0, W, H);
+          if (t > 0) {
+            img.style.opacity = sm((t - .55) / .35);
+            var chA = 1 - sm((t - .7) / .3), fl = Math.floor(now / 55);
+            for (var i = 0; i < v.length; i++) {
+              var a = v[i]; if (a < .06 || t < hrnd(i + 99) * .25) continue;
+              var locked = t > .1 + hrnd(i) * .45;
+              x.globalAlpha = chA * (locked ? .9 : .85); x.fillStyle = locked ? '#272523' : '#DA6F41';
+              x.fillText(locked ? RAMP[Math.min(9, Math.round(a * 9))] : GL[(fl + i * 7) % GL.length], (i % cols) * cell, ((i / cols) | 0) * cell);
+            }
+          }
+          requestAnimationFrame(f);
+        })(performance.now());
+      }
+      if (img.complete && img.naturalWidth) requestAnimationFrame(go); else img.addEventListener('load', go, { once: true });
+    }
+    menu.addEventListener('click', function (e) {
+      var b = e.target.closest('.wm-go'); if (!b) return;
+      var i = +b.dataset.i; if (window.QZ && QZ.open) QZ.open(i, QZ.cardImg(i));
+    });
     var rail = $('wRail'), tks = $('wTickets');
     tks.innerHTML = PROJECTS.map(function (p, i) { return p.drink ? ticket(p, i, CARD[i]) : '<div class="tk"></div>'; }).join('');
     var openT = 0;
@@ -673,7 +766,8 @@
         rail.classList.toggle('open', !!(el && (el.closest('.wc.on') || el.closest('#wRail'))));
       }
       wasSettled = settled;
-      var show = rail.classList.contains('open') && settled ? n : -1;
+      menuSync(settled, n);
+      var show = -1;   // 旧的拉下来的单子停用（DOM 留着给详情页克隆）
       for (var k = 0; k < tks.children.length; k++) tks.children[k].classList.toggle('show', k === show);
       track.classList.toggle('lift', show >= 0);
     }
@@ -693,22 +787,32 @@
     // ----- scroll position -> carousel -----
     var cur = 0, vh = innerHeight;
     function top0() { return sec.getBoundingClientRect().top + scrollY; }
+    window.QZ = window.QZ || {};
+    QZ.P = PROJECTS; QZ.LIGHTS = LIGHTS; QZ.DARKS = DARKS;
+    QZ.cur = function () { return cur; };
+    QZ.cardImg = function (i) { var c = track.children[i]; return c && c.querySelector('.ws-img'); };
+    QZ.jump = function (i) {                     // put the menu on work i (instantly, behind the detail page)
+      if (!pool.classList.contains('is-works')) return false;
+      var y = top0() + i * vh, h = document.documentElement, b = h.style.scrollBehavior;
+      h.style.scrollBehavior = 'auto'; scrollTo(0, y); h.style.scrollBehavior = b; layout(); return true;
+    };
     function prog() { return clamp((scrollY - top0()) / vh, 0, N - 1); }
     function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
     function layout() {
       if (pool.classList.contains('is-works') === false) return;
-      var p = prog(), cw = cards[0].offsetWidth, gap = Math.max(innerWidth * 0.36, cw * 0.95);
+      var p = prog(), cw = cards[0].offsetWidth, gap = Math.max(innerWidth * 0.4, cw * 0.95);
       for (var k = 0; k < N; k++) {
         var o = k - p, a = Math.min(1, Math.abs(o));
         cards[k].style.transform = 'translateX(' + (o * gap).toFixed(1) + 'px) scale(' + (1 - 0.42 * a).toFixed(3) + ')';
         cards[k].style.zIndex = 10 - Math.round(Math.abs(o) * 2);
         cards[k].style.opacity = (1 - 0.5 * a).toFixed(2);
-        cards[k].style.filter = 'brightness(' + (1 - 0.3 * a).toFixed(2) + ') saturate(' + (1 - 0.35 * a).toFixed(2) + ')';
+        cards[k].style.filter = 'saturate(' + (1 - 0.6 * a).toFixed(2) + ') blur(' + (a * 5).toFixed(1) + 'px)';
         cards[k].classList.toggle('on', Math.abs(o) < 0.5);
       }
       syncTk();
       var n = Math.round(p);
       if (n !== cur) { startWave(n > cur ? 1 : -1, n); cur = n; }
+      for (var t = 0; t < trays.length; t++) trays[t].classList.toggle('on', t === cur);
       for (var q = 0; q < N; q++) pips.children[q].classList.toggle('on', q === cur);
       $('wCount').textContent = '0' + (cur + 1) + ' / 0' + N;
     }
@@ -733,8 +837,9 @@
       if (nx < 0 || nx > N - 1) return false;                                        // first/last card: let the page move on
       glide(T + nx * vh); return true;
     }
+    var dtOpen = function () { return document.documentElement.classList.contains('dt-open'); };
     addEventListener('wheel', function (e) {
-      if (busy) return;
+      if (busy || dtOpen()) return;
       var T = top0(), y = scrollY;
       if (y < T - vh || y > T + (N - 1) * vh + 2) return;
       var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0;
@@ -747,7 +852,7 @@
     }, { passive: false });
     addEventListener('keydown', function (e) {
       var k = e.key, dir = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) ? 1 : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) ? -1 : 0;
-      if (!dir || anim || /INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) return;
+      if (!dir || anim || dtOpen() || /INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) return;
       if (snapStep(dir)) e.preventDefault();
     });
     var settleT = 0;
@@ -762,7 +867,9 @@
     }, { passive: true });
     track.addEventListener('click', function (e) {
       var c = e.target.closest('.wc'); if (!c) return;
-      var i = +c.dataset.i; if (i !== cur) glide(top0() + i * vh); else if (!matchMedia('(hover: hover)').matches) { rail.classList.toggle('open'); syncTk(); }
+      var i = +c.dataset.i; if (i !== cur) { glide(top0() + i * vh); return; }
+      var touch = !matchMedia('(hover: hover)').matches;
+      if (window.QZ && QZ.open) QZ.open(i, c.querySelector('.ws-img'));
     });
 
     // ----- background -----
@@ -916,9 +1023,9 @@
       });
     }
     // run only while the section is on screen
-    var onScreen = false, looping = false;
+    var onScreen = false, looping = false, NO_SPOT = true;   // 聚光灯背景停用，换成纸面 + 圆（canvas 代码先留着）
     function loop(now) { if (!onScreen) { looping = false; return; } if (!GA || !W) size(); if (GA) paint(now); requestAnimationFrame(loop); }
-    function wake() { if (onScreen && !looping) { looping = true; requestAnimationFrame(loop); } }
+    function wake() { if (NO_SPOT) return; if (onScreen && !looping) { looping = true; requestAnimationFrame(loop); } }
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; wake(); });
       io.observe(sec);
@@ -926,8 +1033,8 @@
     addEventListener('resize', function () { GA = null; vh = innerHeight; layout(); });
 
     return {
-      spot: function () { if (!W) size(); return { x: W / 2, y: H * CFG.posY, r: CFG.radius * Math.min(W || innerWidth, H || innerHeight) }; },
-      lightCol: function () { return LIGHTS[cur]; },
+      spot: function () { var r = disc.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 }; },
+      lightCol: function () { return DISC[cur % DISC.length]; },   // the orange shrinks onto the disc and becomes it
       titleBox: function () { var b = $('wTitle').getBoundingClientRect(); return { x: b.left, y: b.top + b.height / 2, h: b.height }; },
       prepare: function () { $('wTitle').style.opacity = 0; track.classList.remove('drop'); track.classList.add('await'); rail.classList.add('away'); rail.classList.remove('open'); entering = true; syncTk(); },
       enter: function () { size(); layout(); onScreen = true; wake(); },

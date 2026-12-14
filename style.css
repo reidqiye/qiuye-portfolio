@@ -225,6 +225,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 .w-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .w-top, .w-foot { position: absolute; left: 32px; right: 32px; display: flex; justify-content: space-between; align-items: center; z-index: 5; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .22em; pointer-events: none; }
 .w-top { top: 26px; } .w-foot { bottom: 26px; }
+.w-foot > span { visibility: hidden; }   /* 减法：底部两行小字收起，只留翻页小横线 */
 .w-top b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 28px; letter-spacing: .02em; transition: opacity .2s; }
 .w-pips { display: flex; gap: 8px; }
 .w-pips i { width: 22px; height: 3px; background: #E9E7DB; opacity: .35; transition: opacity .4s, width .4s; }
@@ -235,9 +236,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 .wc-in { position: absolute; inset: 0; }
 .w-track.await .wc-in { opacity: 0; }
 .w-track.drop .wc-in { animation: wdrop .9s cubic-bezier(.3,1.25,.5,1) both; animation-delay: var(--dd, 0ms); }
-/* 进场（方案 A）：橘色缩成聚光灯的那一刻，当前作品从灯光中心浮现（由小、由糊变清晰），两边的作品再从左右滑进来 */
-.w-track.drop .wc.ws.on .wc-in { animation: wReveal 1.1s cubic-bezier(.2,.75,.25,1) both; }
-.w-track.drop .wc.ws:not(.on) .wc-in { animation: wSlideIn .9s cubic-bezier(.2,.8,.25,1) .45s both; }
+/* 进场：作品从上方依次落下（wdrop）；方案 A 的浮现/滑入动画保留在下面的 keyframes 里，暂不使用 */
 @keyframes wReveal { 0% { opacity: 0; transform: scale(.84); filter: blur(14px) brightness(1.6); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; filter: none; } }
 @keyframes wSlideIn { 0% { opacity: 0; transform: translateX(calc(var(--side, 1) * 40%)); } 100% { opacity: 1; transform: none; } }
 @keyframes wdrop { 0% { opacity: 0; transform: translateY(-75vh) rotate(-9deg); } 18% { opacity: 1; } 100% { opacity: 1; transform: none; } }
@@ -263,7 +262,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 @media (prefers-reduced-motion: reduce) { .w-track.drop .wc-in, .w-track.drop .wc.ws .wc-in { animation: none; } .w-rail { transition: none; } }
 
 /* Works items: a low-poly scene standing in the spotlight (no card frame) */
-.w-track { --sh: min(72vh, 690px); --sw: calc(var(--sh) * .88); top: 50%; }
+.w-track { --sh: min(64vh, 620px); --sw: calc(var(--sh) * .88); top: 50%; }
 .wc.ws { --cw: calc(var(--sw) * var(--k, 1)); --ch: calc(var(--sh) * var(--k, 1)); width: var(--cw); height: var(--ch); left: calc(var(--cw) * var(--ax, .5) * -1); top: calc(var(--ch) * -.52); cursor: pointer; transition: opacity .3s; }
 .ws-img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 28px 36px rgba(0, 0, 0, .35)); user-select: none; }
 .ws-meta { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: 'JiuHei', 'Noto Sans SC', sans-serif; font-size: 13px; letter-spacing: .16em; color: rgba(30, 12, 14, .82); opacity: 0; transition: opacity .35s; }
@@ -330,3 +329,62 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 @media (prefers-reduced-motion: reduce) { .tk-paper, .tk.show .tk-paper { transition: none; animation: none; } }
 
 @media (max-width: 560px) { .tk-paper { grid-template-columns: 76px 1fr; } .tk-no { font-size: 56px; } .tk-stub { margin-right: 12px; padding-right: 10px; } .tk-cols { grid-template-columns: 1fr; gap: 6px; } }
+
+/* ---------- 作品页 · 纸面 + 一个圆：米白纸底（颗粒 + 白斑点，和首页一样），当前这杯酒背后一个平涂的大圆，外面一圈细墨线 ---------- */
+.w-pin { background: #E9E7DB; color: #272523; }
+.w-bg { display: none; }
+.w-wall { --dr: min(63vh, 39vw, 590px); position: absolute; inset: 0; z-index: 0; }
+.w-wall::before, .w-wall::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 6; }
+.w-wall::after { mix-blend-mode: multiply; opacity: .45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .14 0 0 0 0 .13 0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.w-wall::before { opacity: .5; background-image: radial-gradient(circle, rgba(255,255,255,.85) 0 1px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.6) 0 .8px, transparent 1.3px);
+  background-size: 37px 41px, 23px 29px; background-position: 3px 7px, 11px 2px; }
+.w-disc { position: absolute; left: 50%; top: 52%; width: var(--dr); height: var(--dr); transform: translate(-50%, -50%); border-radius: 50%; visibility: hidden; }   /* the tray's inner circle (geometry for the pour) */
+.w-tray { position: absolute; left: 50%; top: 52%; width: calc(var(--dr) / .8233); height: auto; opacity: 0; pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-16deg) scale(.9); transition: opacity .45s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.w-tray.on { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+.w-track { z-index: 2; }
+.ws-img { filter: drop-shadow(0 12px 0 rgba(39,37,35,.14)); }
+.w-foot { color: #272523; }
+
+/* ---------- 酒单：托盘外一圈环形字 + 左右两块印出来的文字（取代夹轨上拉下来的单子） ---------- */
+.w-rail { display: none; }
+.wm-ring { position: absolute; left: 50%; top: 52%; width: calc(var(--dr) / .8233 + 60px); height: calc(var(--dr) / .8233 + 60px); z-index: 1; overflow: visible;
+  opacity: 0; transform: translate(-50%, -50%) rotate(-40deg); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
+.wm-ring.in { opacity: 1; transform: translate(-50%, -50%) rotate(0deg); transition: opacity .6s ease .1s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.wm-ring text { font-family: 'Anton', sans-serif; font-size: 17px; letter-spacing: 3px; fill: #272523; }
+.wm-spin { animation: wmSpin 140s linear infinite; }
+@keyframes wmSpin { to { transform: rotate(360deg); } }
+
+.w-menu { position: absolute; inset: 0; z-index: 5; pointer-events: none; color: #272523; --ac: #C2455E; }
+.wm-l { position: absolute; left: 3.5vw; bottom: 8vh; width: min(19vw, 290px); }
+.wm-r { position: absolute; right: 3.5vw; bottom: 8vh; width: min(19vw, 290px); text-align: right; }
+.wm-no { position: relative; display: inline-block; font-family: 'Anton', sans-serif; font-size: clamp(84px, 8.5vw, 140px); line-height: .9; color: transparent; -webkit-text-stroke: 2px var(--ac); margin: 0 0 10px -2px; }
+.wm-no img { position: absolute; left: 50%; top: 52%; width: auto; transform: translate(-50%, -50%); pointer-events: none; clip-path: inset(0 100% 0 0); }
+.wm-k, .wm-e, .wm-fl { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-style: normal; letter-spacing: .22em; text-transform: uppercase; }
+.wm-k { font-size: 12px; opacity: .7; margin-bottom: 8px; }
+.wm-t { display: block; font-family: 'HuoHei', 'JiuHei', sans-serif; font-weight: 400; font-size: clamp(38px, 3.6vw, 56px); line-height: 1.02; color: var(--ac); }
+.wm-e { font-size: 14px; margin-top: 6px; }
+.wm-d { margin: 14px 0 0; font-size: 14px; line-height: 1.75; opacity: .85; }
+.wm-fl { font-size: 13px; color: var(--ac); margin-bottom: 14px; }
+.wm-r dl { margin: 0; display: grid; gap: 10px; }
+.wm-r dt { font-family: 'Barlow Condensed', 'JiuHei', sans-serif; font-weight: 600; font-size: 11px; letter-spacing: .2em; opacity: .6; margin-bottom: 2px; }
+.wm-r dd { margin: 0; font-size: 14px; line-height: 1.5; }
+.wm-go { margin-top: 16px; padding: 4px 0; border: 0; background: none; color: var(--ac); cursor: pointer; pointer-events: auto;
+  font-family: 'Barlow Condensed', 'JiuHei', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .14em; }
+/* printing in: each line lands with its colour plate off-register, then snaps into place */
+.w-menu .wm-k, .w-menu .wm-t, .w-menu .wm-e, .w-menu .wm-d, .w-menu .wm-fl, .w-menu dl > div, .w-menu .wm-go { opacity: 0; transition: opacity .2s; }
+.w-menu.in .wm-k, .w-menu.in .wm-t, .w-menu.in .wm-e, .w-menu.in .wm-d, .w-menu.in .wm-fl, .w-menu.in dl > div, .w-menu.in .wm-go { animation: wmPrint .75s cubic-bezier(.2,.8,.2,1) both; }
+.w-menu.in .wm-k { animation-delay: .35s; } .w-menu.in .wm-t { animation-delay: .45s; } .w-menu.in .wm-e { animation-delay: .55s; } .w-menu.in .wm-d { animation-delay: .62s; }
+.w-menu.in .wm-fl { animation-delay: .4s; } .w-menu.in dl > div:nth-child(1) { animation-delay: .5s; } .w-menu.in dl > div:nth-child(2) { animation-delay: .58s; }
+.w-menu.in dl > div:nth-child(3) { animation-delay: .66s; } .w-menu.in .wm-go { animation-delay: .78s; }
+@keyframes wmPrint { 0% { opacity: 0; transform: translateY(6px); text-shadow: 5px -3px 0 rgba(218,111,65,.85); } 55% { opacity: 1; text-shadow: 2px -1px 0 rgba(218,111,65,.6); } 100% { opacity: 1; transform: none; text-shadow: 0 0 0 rgba(218,111,65,0); } }
+.wm-no { opacity: 0; transition: opacity .2s; }
+.w-menu.in .wm-no { opacity: 1; transition: opacity .4s ease .15s; }
+.w-menu.in .wm-no img { clip-path: none; }   /* 出场交给 main.js 的 ASCII 乱码显影 */
+.wm-asc { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); pointer-events: none; }
+.w-pin:has(.wc.ws.on:hover) .wm-no img { animation: wmWobble .6s ease; }
+@keyframes wmWobble { 25% { transform: translate(-50%, -50%) rotate(-6deg); } 60% { transform: translate(-50%, -50%) rotate(4deg); } 100% { transform: translate(-50%, -50%) rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .wm-ring, .w-menu * { transition: none !important; animation: none !important; } .w-menu.in * { opacity: 1 !important; } .w-menu.in .wm-no img { clip-path: none; } }
+/* while the menu is printed, the neighbouring drinks step back so the two text blocks read clearly */
+.w-pin:has(.w-menu.in) .wc.ws:not(.on) { opacity: .16 !important; transition: opacity .5s ease; }

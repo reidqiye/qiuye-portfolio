@@ -5,7 +5,7 @@
 (function () {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SEL = '.navb, .pill, .mrow, a[href], button, [data-qf]';
+  var SEL = '.navb, .pill, .mrow, .wc.ws.on, a[href], button, [data-qf]';
   var NS = 'http://www.w3.org/2000/svg';
 
   // ---- build ----
@@ -114,10 +114,9 @@
     var tgtNow = quietUntil ? null : tgt;
 
     var r = tgtNow && tgtNow.isConnected ? tgtNow.getBoundingClientRect() : null;
-    if (r && tgtNow.matches('.wc.ws')) {         // every scene gets the same frame: the middle size of the four
-      var kk = parseFloat(tgtNow.style.getPropertyValue('--k')) || 1, f = 1.235 / kk;
-      var cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, hw = r.width * f / 2, hh = r.height * f * .8 / 2;   // a little shorter than the scene box
-      r = { left: cx - hw, right: cx + hw, top: cy - hh, bottom: cy + hh };
+    if (r && tgtNow.matches('.wc.ws')) {         // the drink you can open: frame its tray
+      var tr = document.querySelector('.w-tray.on');
+      if (tr) { var q = tr.getBoundingClientRect(), m = q.width * .03; r = { left: q.left + m, right: q.right - m, top: q.top + m, bottom: q.bottom - m }; }
     }
     if (r) {                                     // keep the frame on screen (half-visible side cards)
       var m = 14, W = innerWidth, H = innerHeight;
